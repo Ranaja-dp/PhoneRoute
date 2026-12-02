@@ -1,0 +1,17 @@
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: monthly
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

@@ -1,0 +1,13 @@
+
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy phoneroute:8080
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "geolocation=(), camera=(), microphone=()"
+        -Server
+    }
+}
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

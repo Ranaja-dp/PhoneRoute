@@ -1,0 +1,47 @@
+
+# Local secrets and runtime state
+.env
+.env.*
+!.env.example
+/data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Android / Gradle
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.hprof
+*.apk
+*.aab
+
+# Local tools and generated artifacts
+/tools/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

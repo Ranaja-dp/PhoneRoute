@@ -1,0 +1,51 @@
+
+services:
+  phoneroute:
+    build: .
+    container_name: phoneroute
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      APP_ENV: production
+    volumes:
+      - phoneroute_data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [phoneroute]
+
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: phoneroute-caddy
+    restart: unless-stopped
+    profiles: ["production"]
+    environment:
+      DOMAIN: ${DOMAIN:-tracker.example.com}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      phoneroute:
+        condition: service_healthy
+    networks: [phoneroute]
+
+volumes:
+  phoneroute_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  phoneroute:
+    driver: bridge
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

@@ -1,0 +1,108 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b13" />
+  <meta name="description" content="PhoneRoute — private, real-time phone delivery tracking." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>PhoneRoute — Live operations</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="preconnect" href="https://tile.openstreetmap.org" />
+  <link href="https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="/assets/styles.css?v=0.2.0" rel="stylesheet" />
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-lockup"><div class="brand-mark"><span></span><span></span><span></span></div><div><div class="brand-name">PHONE<span>ROUTE</span></div><div class="brand-caption">PRIVATE MOBILITY INTELLIGENCE</div></div></div>
+      <div class="login-copy"><div class="eyebrow">SECURE CONSOLE · OWNER ACCESS</div><h1>Your journey.<br/><em>In real time.</em></h1><p>Sign in to monitor a delivery device, review its route and manage private tracking sessions.</p></div>
+      <form id="loginForm" class="stack-form">
+        <label>Username<input id="username" autocomplete="username" value="owner" required /></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required /></label>
+        <button class="button button-primary button-full" type="submit">Sign in to PhoneRoute <span>↗</span></button>
+        <div id="loginError" class="form-error" role="alert"></div>
+      </form>
+      <div class="login-foot"><span class="live-dot"></span> YOUR SERVER · PRIVATE CONNECTION</div>
+    </div>
+    <div class="login-aside"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="aside-coordinate">11°15'31.4"N&nbsp; 75°46'49.4"E</div><div class="aside-signal"><span></span><span></span><span></span><span></span><span></span></div><div class="aside-bottom"><span>PHONEROUTE / 001</span><span>LIVE LOCATION SYSTEM</span></div></div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-lockup compact"><div class="brand-mark"><span></span><span></span><span></span></div><div><div class="brand-name">PHONE<span>ROUTE</span></div><div class="brand-caption">LIVE OPERATIONS</div></div></div>
+      <div class="topbar-center"><span class="live-dot"></span><span id="connectionLabel">SYSTEM ONLINE</span><span class="topbar-separator">/</span><span id="serverLabel">PRIVATE TRACKING NETWORK</span></div>
+      <div class="topbar-actions"><div class="topbar-time" id="clock">--:--:--</div><button id="logoutButton" class="icon-button" title="Sign out" aria-label="Sign out">⇥</button></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="ownerSidebar">
+        <div class="sidebar-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Deliveries</h2></div><div class="count-pill" id="sessionCount">00</div></div>
+        <button id="newSessionButton" class="button button-primary create-button"><span class="plus">＋</span> Create tracking session</button>
+        <div class="section-label"><span>ACTIVE & RECENT</span><span class="section-line"></span></div>
+        <div id="sessionList" class="session-list"><div class="empty-state">No delivery sessions yet.<br/>Create one to get started.</div></div>
+        <div class="section-label"><span>AVAILABLE PHONES</span><span class="section-line"></span></div>
+        <div id="pendingDeviceList" class="pending-device-list"><div class="empty-state">Open PhoneRoute on an Android phone to discover it here.</div></div>
+        <div class="sidebar-footer"><div class="secure-icon">⌑</div><div><strong>Private by design</strong><span>Only people with your access or a share link can view a session.</span></div></div>
+      </aside>
+
+      <section class="main-panel">
+        <div class="map-toolbar">
+          <div class="map-title"><div class="eyebrow" id="mapEyebrow">LIVE TRACKING / OVERVIEW</div><h1 id="mapTitle">Select a delivery</h1><div class="map-subtitle" id="mapSubtitle">Your tracked devices will appear here.</div></div>
+          <div class="map-tools"><div class="status-chip" id="statusChip"><span class="status-indicator"></span><span id="statusText">STANDING BY</span></div><button id="centerButton" class="tool-button" title="Center map on device">◎ <span>Center</span></button><button id="endButton" class="tool-button danger-tool hidden">End session</button></div>
+        </div>
+        <div class="map-wrap"><div id="map"></div><div class="map-overlay map-scale"><span class="scale-dot"></span><span id="mapScaleLabel">OPENSTREETMAP · LIVE POSITION</span></div><div id="mapHint" class="map-hint hidden">Click on the map to set a destination</div></div>
+        <div class="detail-strip">
+          <div class="metric-card"><div class="metric-label">CURRENT SPEED</div><div class="metric-value" id="speedValue">— <small>km/h</small></div><div class="metric-note" id="speedNote">Awaiting GPS signal</div></div>
+          <div class="metric-card"><div class="metric-label">DISTANCE TO DESTINATION</div><div class="metric-value" id="distanceValue">— <small>km</small></div><div class="metric-note" id="destinationNote">No destination set</div></div>
+          <div class="metric-card"><div class="metric-label">DEVICE BATTERY</div><div class="metric-value" id="batteryValue">— <small>%</small></div><div class="battery-track"><span id="batteryBar"></span></div></div>
+          <div class="metric-card"><div class="metric-label">LAST GPS UPDATE</div><div class="metric-value metric-time" id="updatedValue">—</div><div class="metric-note" id="accuracyValue">GPS accuracy unavailable</div></div>
+        </div>
+        <div class="bottom-bar"><div class="legend"><span class="legend-item"><i class="legend-device"></i> TRACKING DEVICE</span><span class="legend-item"><i class="legend-destination"></i> DESTINATION</span><span class="legend-item"><i class="legend-route"></i> TRAVELLED ROUTE</span></div><div class="map-attribution">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div></div>
+      </section>
+
+      <aside class="inspector" id="inspector">
+        <div class="inspector-head"><div class="eyebrow">SESSION INTELLIGENCE</div><h2>Overview</h2><div class="session-id" id="sessionId">NO SESSION SELECTED</div></div>
+        <div id="emptyInspector" class="inspector-empty"><div class="empty-orbit">⌖</div><strong>Nothing to inspect</strong><span>Select a delivery session to see device telemetry and sharing controls.</span></div>
+        <div id="inspectorContent" class="hidden">
+          <div class="inspector-section"><div class="section-label">DEVICE STATUS</div><div class="device-status-card"><div class="device-avatar">▣</div><div class="device-copy"><strong id="deviceName">Android device</strong><span id="deviceStatus">Waiting for connection</span></div><div class="device-pulse" id="devicePulse"></div></div><div class="telemetry-grid"><div><span>GPS ACCURACY</span><strong id="telemetryAccuracy">—</strong></div><div><span>BATTERY</span><strong id="telemetryBattery">—</strong></div><div><span>SESSION STARTED</span><strong id="telemetryStarted">—</strong></div><div><span>ARRIVAL RADIUS</span><strong id="telemetryRadius">120 m</strong></div></div></div>
+          <div class="inspector-section"><div class="section-label">DESTINATION</div><div class="destination-card"><div class="destination-pin">◎</div><div><strong id="destinationName">Not configured</strong><span id="destinationCoordinates">Click on the map when creating a session</span></div></div></div>
+          <div class="inspector-section"><div class="section-label">SECURE SHARE LINK</div><div class="share-card"><p>Share a read-only live view. Anyone with this link can see this delivery until the session ends.</p><div class="share-url-row"><span id="shareUrlText">Link generated when session is created</span><button id="copyShareButton" class="copy-button" title="Copy link">▣</button></div><button id="generateShareButton" class="button button-secondary share-generate">Generate / refresh share link</button></div></div>
+          <div class="inspector-section"><div class="section-label">LOCATION FEED</div><div id="feed" class="feed"><div class="feed-empty">No location points received yet.</div></div></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="createModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head"><div><div class="eyebrow">NEW TRACKING SESSION</div><h2>Create a delivery</h2></div><button id="closeModal" class="close-button">×</button></div>
+      <p class="modal-description">Create a private delivery session. Android phones running PhoneRoute will appear automatically when the app is opened; choose one below to approve it for this delivery.</p>
+      <form id="createForm" class="stack-form">
+        <label>Session name<input id="sessionName" maxlength="80" value="Phone delivery" required /></label>
+        <label>Destination name <span class="optional">OPTIONAL</span><input id="destinationLabel" maxlength="120" placeholder="e.g. Friend's home" /></label>
+        <div class="form-grid"><label>Latitude<input id="destinationLat" inputmode="decimal" placeholder="Click map to set" /></label><label>Longitude<input id="destinationLon" inputmode="decimal" placeholder="Click map to set" /></label></div>
+        <div class="form-hint">Tip: click anywhere on the map after closing this window to set the destination pin.</div>
+        <button class="button button-primary button-full" type="submit">Create private delivery <span>↗</span></button>
+        <div id="createError" class="form-error" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pairModal" class="modal-backdrop hidden">
+    <div class="modal-card pair-card">
+      <button id="closePairModal" class="close-button pair-close">×</button>
+      <div class="success-emblem">✓</div><div class="eyebrow">SESSION CREATED · WAITING FOR PHONE</div><h2>Your delivery is ready</h2><p class="modal-description">Open PhoneRoute on the Android phone. It will register automatically and appear under <strong>Available phones</strong>. Select it in the dashboard to approve and assign it to this delivery.</p>
+      <div class="share-created"><div class="section-label">READ-ONLY SHARE LINK</div><div class="share-url-row"><span id="createdShareUrl"></span><button id="copyCreatedShare" class="copy-button">▣</button></div></div>
+      <div class="pair-expiry"><span class="live-dot amber"></span> Location sharing stays off until the phone user explicitly starts it.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="/assets/app.js?v=0.2.0"></script>
+</body>
+</html>
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

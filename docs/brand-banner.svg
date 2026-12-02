@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="440" viewBox="0 0 1600 440" role="img" aria-labelledby="title desc">
+  <title id="title">PhoneRoute</title>
+  <desc id="desc">Private live location infrastructure for consent-based delivery tracking.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111c"/><stop offset=".58" stop-color="#0b1826"/><stop offset="1" stop-color="#101b2a"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63f0d2"/><stop offset="1" stop-color="#29b9b2"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#34dfc3" stop-opacity=".22"/><stop offset="1" stop-color="#34dfc3" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#89a6bd" stroke-opacity=".09" stroke-width="1"/></pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1600" height="440" rx="30" fill="url(#bg)"/>
+  <rect width="1600" height="440" rx="30" fill="url(#grid)"/>
+  <ellipse cx="1270" cy="190" rx="360" ry="290" fill="url(#glow)"/>
+  <path d="M0 360C290 270 390 470 680 360S1100 300 1600 390" fill="none" stroke="#39cdbb" stroke-opacity=".11" stroke-width="2"/>
+  <g transform="translate(120 126)">
+    <rect width="78" height="78" rx="23" fill="#102e35" stroke="#3bdbc2" stroke-opacity=".8"/>
+    <path d="M24 52V38M39 52V26M54 52V34" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="39" cy="61" r="3" fill="#63f0d2"/>
+  </g>
+  <text x="224" y="164" fill="#f2f8fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="750" letter-spacing="5">PHONE<tspan fill="#59e5ca">ROUTE</tspan></text>
+  <text x="226" y="211" fill="#95adc0" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="5">PRIVATE LOCATION INFRASTRUCTURE</text>
+  <text x="124" y="292" fill="#e2edf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600">Live delivery tracking, built around consent.</text>
+  <text x="126" y="330" fill="#8fa8bd" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18">Android · FastAPI · WebSockets · Offline-first</text>
+  <g transform="translate(1070 58)">
+    <path d="M20 250C120 190 150 230 232 150S340 85 390 24" fill="none" stroke="#43d8c0" stroke-opacity=".22" stroke-width="5" stroke-dasharray="8 12" stroke-linecap="round"/>
+    <path d="M20 250C120 190 150 230 232 150S340 85 390 24" fill="none" stroke="#69e9d1" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="20" cy="250" r="11" fill="#07111c" stroke="#6bf0d6" stroke-width="3"/>
+    <circle cx="232" cy="150" r="9" fill="#102a34" stroke="#6bf0d6" stroke-width="3"/>
+    <circle cx="390" cy="24" r="13" fill="#6bf0d6"/><circle cx="390" cy="24" r="26" fill="#6bf0d6" fill-opacity=".15"/>
+    <rect x="70" y="66" width="168" height="84" rx="16" fill="#122435" stroke="#5de4cd" stroke-opacity=".35"/>
+    <text x="90" y="98" fill="#6fead5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">LIVE SIGNAL</text>
+    <text x="90" y="127" fill="#e7f1f8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="650">01.0 s</text>
+  </g>
+  <text x="1460" y="400" text-anchor="end" fill="#698398" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="3">RELEASE 0.3.0</text>
+</svg>
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

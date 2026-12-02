@@ -1,0 +1,32 @@
+
+plugins { id 'com.android.application' }
+
+def configuredServerUrl = (project.findProperty("phonerouteServerUrl") ?: "https://tracker.example.com").toString()
+if (!configuredServerUrl.startsWith("https://")) {
+    throw new GradleException("phonerouteServerUrl must use HTTPS")
+}
+
+android {
+    namespace 'com.phoneroute.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.phoneroute.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.3.0'
+        buildConfigField("String", "SERVER_URL", "\"\${configuredServerUrl}\"")
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

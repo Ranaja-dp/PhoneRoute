@@ -1,0 +1,5 @@
+
+pytest==8.3.5
+httpx==0.28.1
+
+[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]
