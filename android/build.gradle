@@ -1,6 +1,3 @@
-
 plugins {
     id 'com.android.application' version '8.7.3' apply false
 }
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

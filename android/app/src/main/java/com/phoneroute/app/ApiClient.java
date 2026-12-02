@@ -1,4 +1,3 @@
-
 package com.phoneroute.app;
 
 import org.json.JSONObject;
@@ -78,5 +77,3 @@ final class ApiClient {
         return new ApiResponse(status, parsed);
     }
 }
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

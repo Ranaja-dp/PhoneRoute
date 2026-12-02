@@ -1,4 +1,3 @@
-
 ---
 name: Bug report
 about: Report a reproducible defect in PhoneRoute
@@ -33,5 +32,3 @@ Describe the issue clearly.
 
 ## Logs
 Remove credentials, device tokens, share links, exact coordinates and other personal data before posting.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

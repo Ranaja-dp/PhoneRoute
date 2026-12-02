@@ -1,4 +1,3 @@
-
 # Security policy
 
 PhoneRoute processes sensitive location data. Deploy it only for legitimate, disclosed and consent-based tracking. Treat the server, owner credentials, device credentials, share links and stored location history as sensitive assets.
@@ -35,5 +34,3 @@ Do not publish real device tokens, enrollment secrets, share links, precise loca
 ## Responsible use
 
 PhoneRoute intentionally does not implement hidden tracking, permission bypasses, anti-uninstall behavior or concealed location collection. The person carrying the phone must know that sharing is active and retain control to stop it.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

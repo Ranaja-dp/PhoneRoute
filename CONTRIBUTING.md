@@ -1,4 +1,3 @@
-
 # Contributing to PhoneRoute
 
 Thank you for considering a contribution. PhoneRoute handles sensitive location information, so reliability, transparency and privacy are core review requirements.
@@ -48,5 +47,3 @@ cd android
 - Use HTTPS for remote device traffic.
 - Minimize collection and retention of sensitive data.
 - Make failures recoverable and statuses understandable.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

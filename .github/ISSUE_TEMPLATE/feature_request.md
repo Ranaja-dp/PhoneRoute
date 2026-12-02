@@ -1,4 +1,3 @@
-
 ---
 name: Feature request
 about: Suggest a focused improvement
@@ -17,5 +16,3 @@ Describe the behavior you would like.
 
 ## Privacy / security impact
 Could this change affect location access, consent, retention or sharing?
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

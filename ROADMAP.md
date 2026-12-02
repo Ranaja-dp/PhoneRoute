@@ -1,4 +1,3 @@
-
 # Engineering roadmap
 
 PhoneRoute is an actively evolving MVP. Items below distinguish implemented behavior from work that still needs engineering and validation.
@@ -48,5 +47,3 @@ PhoneRoute is an actively evolving MVP. Items below distinguish implemented beha
 ## Engineering notes
 
 A requested one-second location interval is not a guarantee that Android delivers one fix per second. Results vary with GPS reception, OS scheduling, battery policy and hardware. Any production cadence target must be measured on supported devices under screen-on, screen-off, indoor, outdoor and low-connectivity conditions.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

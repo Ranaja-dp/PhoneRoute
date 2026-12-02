@@ -1,4 +1,3 @@
-
 package com.phoneroute.app;
 
 import android.content.ContentValues;
@@ -46,5 +45,3 @@ final class LocationQueue extends SQLiteOpenHelper {
         try (Cursor cursor = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM pending", null)) { return cursor.moveToFirst() ? cursor.getInt(0) : 0; }
     }
 }
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

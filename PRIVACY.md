@@ -1,4 +1,3 @@
-
 # Privacy and location-sharing notice
 
 PhoneRoute is designed for transparent location sharing. Use it only when the person carrying the Android phone understands the purpose of tracking and agrees to share their location.
@@ -38,5 +37,3 @@ The dashboard loads MapLibre JavaScript and map tiles from configured external p
 PhoneRoute does not guarantee continuous GPS fixes, network delivery, background execution or device availability. Android power management, GPS reception, device settings and connectivity can interrupt or delay updates. The one-second GPS request interval is a target request, not a guarantee of one-second positioning.
 
 PhoneRoute does not provide identity verification of the phone carrier, hidden tracking, or a mechanism to prevent the person holding the phone from stopping or uninstalling the app.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

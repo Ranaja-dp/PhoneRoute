@@ -1,4 +1,3 @@
-
 @rem
 @rem Copyright 2015 the original author or authors.
 @rem
@@ -93,5 +92,3 @@ exit /b %EXIT_CODE%
 if "%OS%"=="Windows_NT" endlocal
 
 :omega
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

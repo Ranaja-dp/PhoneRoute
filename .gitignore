@@ -1,4 +1,3 @@
-
 # Local secrets and runtime state
 .env
 .env.*
@@ -43,5 +42,3 @@ local.properties
 Thumbs.db
 .idea/
 .vscode/
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

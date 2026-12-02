@@ -1,4 +1,3 @@
-
 # Community Code of Conduct
 
 PhoneRoute contributors and maintainers are committed to a welcoming, respectful and constructive community.
@@ -18,5 +17,3 @@ Harassment, discrimination, threats, doxxing, deliberate disclosure of private d
 ## Enforcement
 
 Project maintainers may edit or remove content and may temporarily or permanently restrict participation for behavior that violates this code. Report concerns privately to the repository maintainers.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

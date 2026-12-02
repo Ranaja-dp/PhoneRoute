@@ -1,4 +1,3 @@
-
 #!/bin/sh
 
 #
@@ -251,5 +250,3 @@ eval "set -- $(
     )" '"$@"'
 
 exec "$JAVACMD" "$@"
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

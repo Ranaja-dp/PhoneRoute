@@ -1,4 +1,3 @@
-
 package com.phoneroute.app;
 
 import android.Manifest;
@@ -343,5 +342,3 @@ public class MainActivity extends Activity {
         mainHandler.removeCallbacksAndMessages(null);
     }
 }
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

@@ -1,4 +1,3 @@
-
 # PhoneRoute Android client
 
 Native Java Android app for visibly sharing a phone's location with a PhoneRoute server.
@@ -61,5 +60,3 @@ Installing or opening the app does not begin location collection.
 5. Lock the screen and test on the target Android version and vendor power manager.
 6. Disable connectivity briefly, then restore it and confirm queued points synchronize in timestamp order.
 7. Stop sharing from the notification and confirm the session stops accepting points.
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

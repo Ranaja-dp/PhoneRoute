@@ -1,4 +1,3 @@
-
 {$DOMAIN} {
     encode zstd gzip
     reverse_proxy phoneroute:8080
@@ -9,5 +8,3 @@
         -Server
     }
 }
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

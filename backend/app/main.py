@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import base64
@@ -717,5 +716,3 @@ def index() -> FileResponse:
 
 
 app.mount("/assets", StaticFiles(directory=WEB_ROOT), name="assets")
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

@@ -1,4 +1,3 @@
-
 let maplibregl = null;
 
 const $ = (id) => document.getElementById(id);
@@ -341,5 +340,3 @@ else if(state.token){
   }).catch(()=>{localStorage.removeItem('phoneroute_token');state.token=null;showLogin()});
   setInterval(()=>{if(state.token&&!state.publicMode)refreshPendingDevices().catch(()=>{})},7000);
 } else showLogin();
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

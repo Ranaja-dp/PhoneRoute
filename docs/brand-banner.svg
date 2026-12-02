@@ -1,4 +1,3 @@
-
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="440" viewBox="0 0 1600 440" role="img" aria-labelledby="title desc">
   <title id="title">PhoneRoute</title>
   <desc id="desc">Private live location infrastructure for consent-based delivery tracking.</desc>
@@ -34,5 +33,3 @@
   </g>
   <text x="1460" y="400" text-anchor="end" fill="#698398" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" letter-spacing="3">RELEASE 0.3.0</text>
 </svg>
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]

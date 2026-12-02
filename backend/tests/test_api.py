@@ -1,4 +1,3 @@
-
 import os
 import re
 from urllib.parse import urlparse, parse_qs
@@ -132,5 +131,3 @@ def test_complete_delivery_lifecycle():
         })
         assert resumed.status_code == 200
         assert resumed.json()["status"] == "active"
-
-[executed on device: rnjy (11490d8c-d3dc-4cf6-8ae3-fd4afeecbc03)]
